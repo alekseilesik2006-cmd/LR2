@@ -1,0 +1,59 @@
+{
+  "name": "lr2-screen-recorder",
+  "version": "1.0.0",
+  "description": "Laboratory work 2: Electron screen recorder application with video save and open playback features.",
+  "main": "src/main.js",
+  "author": "Student",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron-forge start",
+    "package": "electron-forge package",
+    "make": "electron-forge make"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^7.4.0",
+    "@electron-forge/maker-deb": "^7.4.0",
+    "@electron-forge/maker-rpm": "^7.4.0",
+    "@electron-forge/maker-squirrel": "^7.4.0",
+    "@electron-forge/maker-zip": "^7.4.0",
+    "electron": "^31.3.1"
+  },
+  "config": {
+    "forge": {
+      "packagerConfig": {
+        "name": "Simple Screen Recorder",
+        "executableName": "simple-screen-recorder",
+        "icon": "src/assets/icon"
+      },
+      "makers": [
+        {
+          "name": "@electron-forge/maker-squirrel",
+          "config": {
+            "name": "simple_screen_recorder",
+            "setupExe": "SimpleScreenRecorderSetup.exe",
+            "setupIcon": "src/assets/icon.ico"
+          }
+        },
+        {
+          "name": "@electron-forge/maker-zip",
+          "platforms": ["darwin", "win32", "linux"]
+        },
+        {
+          "name": "@electron-forge/maker-deb",
+          "config": {
+            "options": {
+              "name": "simple-screen-recorder",
+              "productName": "Simple Screen Recorder",
+              "genericName": "Screen Recorder",
+              "categories": ["Utility", "AudioVideo"]
+            }
+          }
+        },
+        {
+          "name": "@electron-forge/maker-rpm",
+          "config": {}
+        }
+      ]
+    }
+  }
+}
